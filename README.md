@@ -1,0 +1,46 @@
+# Eucharistia · El misterio de la fe
+
+![Cáliz y hostia en el altar](public/altar.webp)
+
+Guía gratuita en español para comprender y preparar la celebración de la Santa Misa en el rito romano. Cada momento explica qué sucede, propone una forma de participar y remite al Misal.
+
+| Parte | Momentos |
+| --- | --- |
+| I · Ritos iniciales | 01–05 |
+| II · Liturgia de la Palabra | 06–12 |
+| III · Liturgia eucarística, incluido el rito de la comunión | 13–23 |
+| IV · Ritos de conclusión | 24–25 |
+
+## Fase 1
+
+Abre el recorrido o elige un momento desde el índice. El marcador guarda una lectura y **Aa** aumenta la letra. El progreso y los guardados permanecen en el navegador. Al borrar los datos del sitio se pierden. Sin registro ni sincronización.
+
+La PWA almacena la guía y sus recursos locales después de la primera carga en HTTPS o localhost. Los enlaces externos requieren conexión.
+
+## Desarrollo
+
+![React](https://img.shields.io/badge/React-20232a?logo=react) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white) ![PWA](https://img.shields.io/badge/PWA-563d7c?logo=pwa)
+
+Con Node.js 22 o posterior y pnpm 11, ejecuta en la raíz del proyecto
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+python3 -m http.server 8080 --directory dist
+```
+
+Abre http://localhost:8080. Para publicar, sirve el contenido de dist sobre HTTPS.
+
+- React y TypeScript gestionan las vistas y la navegación por fragmentos en src/app.tsx.
+- src/misa.json contiene título, referencia, explicación y propuesta de participación. Si cambia el número de momentos, ajusta también los límites en app.tsx.
+- esbuild empaqueta la aplicación y las fuentes locales. build.mjs genera el service worker.
+- Cormorant Garamond e Inter se distribuyen mediante Fontsource. Los iconos de interfaz son de Lucide. Portada generada con IA.
+
+## Fuentes
+
+- [Instrucción General del Misal Romano, 46–90](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_sp.html)
+- [Catecismo de la Iglesia Católica, 1322–1419](https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html)
+
+Material catequético independiente. Las explicaciones son síntesis propias. Pueden existir adaptaciones locales.
+
+Los objetos 3D, el atlas, los santos, la teología y la vida eucarística quedan para futuras fases.

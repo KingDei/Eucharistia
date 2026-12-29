@@ -11,7 +11,15 @@ Guía gratuita en español para comprender y preparar la celebración de la Sant
 | III · Liturgia eucarística, incluido el rito de la comunión | 13–23 |
 | IV · Ritos de conclusión | 24–25 |
 
-## Fase 1
+## Guía y Misa animada
+
+[Leer la guía](https://kingdei.github.io/Eucharistia/#misa) · [Ver las 65 escenas](https://kingdei.github.io/Eucharistia/#escena-1)
+
+Cada lectura abre la escena correspondiente. Desde el reproductor se puede volver a la explicación y guardarla. La última lectura y la última escena se recuerdan por separado. Activa Voz para escuchar la narración con las voces disponibles en el navegador.
+
+El reproductor de React (src/Player.tsx) coordina el texto de src/escenas.json con la animación Canvas 2D de src/illustration.js. El arreglo firstScene enlaza los 25 momentos y las 65 escenas.
+
+## Lectura
 
 Abre el recorrido o elige un momento desde el índice. El marcador guarda una lectura y **Aa** aumenta la letra. El progreso y los guardados permanecen en el navegador. Al borrar los datos del sitio se pierden. Sin registro ni sincronización.
 

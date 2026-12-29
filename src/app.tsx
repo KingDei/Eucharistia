@@ -1,3 +1,4 @@
+import {RomanOrigin,Traditions} from "./Traditions"
 import {Player,firstScene,sceneURL} from "./Player"
 import {CirclePlay} from "lucide-react"
 import React,{useState,useEffect} from 'react'
@@ -35,7 +36,8 @@ function App(){
  const scene=Number(hash.match(/^#escena-(\d+)$/)?.[1]||0)
  const watching=scene>=1&&scene<=65
  const movie=sceneURL(recent)
- const home=!hash||hash==='#inicio'
+ const catalog=hash==='#tradiciones'
+ const home=catalog||!hash||hash==='#inicio'
  const fav=hash==='#guardados'
  const sources=hash==='#fuentes'
  const [name,ref,meaning,action]=misa[i]||[]
@@ -45,23 +47,26 @@ function App(){
   window.addEventListener('hashchange',change)
   return ()=>window.removeEventListener('hashchange',change)
  },[])
- useEffect(()=>{if(i>=0)remember(i);document.title=((watching?'Misa animada':'')||name||sections[k]||(home?'El misterio de la fe':fav?'Guardados':sources?'Fuentes':'La Santa Misa'))+' · Eucharistia'},[hash])
+ useEffect(()=>{
+  if(catalog){const list=document.getElementById('tradiciones');list?.focus({preventScroll:true});list?.scrollIntoView()}
+ },[catalog])
+ useEffect(()=>{if(i>=0)remember(i);document.title=((catalog?'Tradiciones litúrgicas':'')||(watching?'Misa animada':'')||name||sections[k]||(home?'El misterio de la fe':fav?'Guardados':sources?'Fuentes':'La Santa Misa'))+' · Eucharistia'},[hash])
  const mark=(j:number)=><button className="mark" aria-pressed={saved.includes(j)} aria-label={saved.includes(j)?'Quitar de guardados':'Guardar '+misa[j][0]} onClick={()=>toggle(j)}><Bookmark fill={saved.includes(j)?'currentColor':'none'}/></button>
  const rows=(part:number)=>misa.map(([title],j)=>group(j)===part&&(!fav||saved.includes(j))&&<div className="row" key={j}><a href={step(j)}><small>{number(j)}</small>{title}<ChevronRight size={17}/></a>{mark(j)}</div>)
  return <>
  <header><div className="wrap bar"><a className="brand" href="#inicio"><img src="sello.svg" alt=""/>Eucharistia</a>
- <nav className={open?'open':''} onClick={()=>menu(false)}><a className={home?'on':''} href="#inicio">Inicio</a><a className={!home&&!fav&&!sources&&!watching?'on':''} href="#misa">La Santa Misa</a><a className={watching?"on":""} href={movie}>Misa animada</a><a className={sources?'on':''} href="#fuentes">Fuentes</a></nav>
+ <nav className={open?'open':''} onClick={()=>menu(false)}><a className={home&&!catalog?'on':''} href="#inicio">Inicio</a><a className={!home&&!fav&&!sources&&!watching?'on':''} href="#misa">La Santa Misa</a><a className={watching?"on":""} href={movie}>Misa animada</a><a className={catalog?'on':''} href="#tradiciones">Tradiciones</a><a className={sources?'on':''} href="#fuentes">Fuentes</a></nav>
  <a className="saved" href="#guardados" aria-label="Guardados"><Bookmark size={18}/> <span>Guardados</span>{saved.length||''}</a>
  <button className="menu" aria-expanded={open} aria-label="Menú" onClick={()=>menu(!open)}>{open?<X/>:<Menu/>}</button></div></header>
- {home?<main><section className="hero"><div className="wrap"><small>Mysterium fidei</small>
+ {home?<main><section className="hero"><div className="wrap"><RomanOrigin/>
  <h1>El misterio <em>de la fe</em></h1>
  <p>Descubre el sentido de cada gesto, palabra y silencio de la Santa Misa.</p>
  <div className="choices"><a className="cta" href={step(Math.max(last,0))}>{last<0?'Leer la guía':'Seguir leyendo'}<ArrowRight size={19}/></a><a className="watch" href={movie}><CirclePlay size={21}/>{recent>1?'Continuar animación':'Ver Misa animada'}</a></div>
  </div></section>
  <section className="wrap overview"><div className="title"><h2>La Santa Misa <em>paso a paso</em></h2><a href="#misa"><List size={18}/> Ver índice completo</a></div>
- <div className="cards">{groups.map((Icon,j)=><a key={j} href={'#parte-'+j}><div><Icon size={39} strokeWidth={1.25}/><small>{['I','II','III','IV'][j]}</small></div><h3>{sections[j]}</h3><div>{starts[j+1]-starts[j]} momentos <ArrowRight size={18}/></div></a>)}</div></section></main>:
+ <div className="cards">{groups.map((Icon,j)=><a key={j} href={'#parte-'+j}><div><Icon size={39} strokeWidth={1.25}/><small>{['I','II','III','IV'][j]}</small></div><h3>{sections[j]}</h3><div>{starts[j+1]-starts[j]} momentos <ArrowRight size={18}/></div></a>)}</div></section><Traditions/></main>:
  watching?<Player initial={scene} remember={setRecent} bookmark={mark} />:
- <main className="paper"><a className="back" href={i>=0?'#parte-'+group(i):k>=0?'#misa':'#inicio'}><ArrowLeft size={16}/>{i>=0?sections[group(i)]:k>=0?'Índice completo':'Inicio'}</a>
+ <main className="paper"><RomanOrigin/><a className="back" href={i>=0?'#parte-'+group(i):k>=0?'#misa':'#inicio'}><ArrowLeft size={16}/>{i>=0?sections[group(i)]:k>=0?'Índice completo':'Inicio'}</a>
  {i>=0?<article className={large?'large':''}><div className="tools"><small>Momento {number(i)} de 25</small><button aria-label="Letra grande" aria-pressed={large} onClick={()=>resize(!large)}>Aa</button>{mark(i)}</div>
  <progress value={i+1} max="25"/><h1>{name}</h1><a className="watch inline" href={sceneURL(recent>=firstScene[i]&&recent<(firstScene[i+1]??66)?recent:firstScene[i])}><CirclePlay/> Ver en la Misa animada</a><p>{meaning}</p>
  <aside><small>Cómo participar</small><p>{action}</p></aside>

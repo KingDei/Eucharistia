@@ -155,3 +155,41 @@ nav{gap:clamp(18px,2.2vw,36px);margin:0}
  .caption p{min-height:6.4em}
  .filmHead,.filmNav{padding:0 6px}
 }
+
+/* Tradition and place of origin */
+.origin,.origin span,.place,.roman{display:flex;align-items:center;gap:5px}
+.origin{flex-wrap:wrap;color:#725422;gap:10px 15px;font-size:14px;margin:0 0 22px}
+.origin strong{font:600 23px var(--serif)}
+.origin span:first-child{text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:500}
+.origin span:last-child{border-left:1px solid #bb9957;padding-left:14px}
+.hero .origin{color:#f1d28d;max-width:480px}
+.hero .origin strong{color:#fff6e6}
+.hero .origin span:first-child{width:100%;letter-spacing:3px}
+.traditions{padding:42px 0 64px;border-top:1px solid var(--line);outline:none;scroll-margin-top:20px}
+.traditions p{line-height:1.6;color:#655c50}
+.traditions ol{list-style:none;padding:0;margin:26px 0 0}
+.traditions li{display:grid;grid-template-columns:48px 1.7fr 1fr 155px;align-items:center;gap:15px;padding:19px 24px;border-bottom:1px solid var(--line)}
+.traditions h3{font-size:25px;margin:0}
+.traditions li:first-child{background:#123936;color:#fff6df;border-radius:12px}
+.traditions li:first-child a,.roman,.traditions li:first-child .numeral{color:#f3d392}
+.roman{margin-top:6px}
+.numeral{font:600 21px var(--serif);color:#85642d}
+.pending,.traditions li a{justify-self:end;font-size:14px}
+.pending{color:#736658}
+@media(min-width:781px) and (max-width:1030px){
+ .bar nav{gap:13px;font-size:13px}
+ .bar .brand{font-size:20px}
+ .bar .saved span{display:none}
+}
+@media(max-width:780px){
+ .traditions li{grid-template-columns:27px 1fr;gap:9px;padding:17px 13px}
+ .place,.pending,.traditions li a{grid-column:2;justify-self:start}
+ .traditions h3{font-size:23px}
+ .pending{font-size:13px;font-style:italic}
+ .origin{gap:6px 12px}
+ .origin span:first-child{width:100%}
+ .origin strong{font-size:21px}
+ .hero .origin{max-width:225px;text-shadow:0 1px 4px #000}
+ .hero .origin span:last-child{border:0;padding:0;width:100%}
+ .hero .wrap{padding-top:46px}
+}

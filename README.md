@@ -4,6 +4,21 @@
 
 Guía gratuita en español para comprender y preparar la celebración de la Santa Misa en el rito romano. Cada momento explica qué sucede, propone una forma de participar y remite al Misal.
 
+## [Tradiciones litúrgicas](https://kingdei.github.io/Eucharistia/#tradiciones)
+
+La guía y la animación actuales corresponden al **rito romano de la tradición latina, con origen en Roma, Italia**.
+
+| N.º | Tradición | Origen histórico | Estado |
+| --- | --- | --- | --- |
+| 1 | Latina · Rito romano | Roma, Italia | [Ver animación](https://kingdei.github.io/Eucharistia/#escena-1) |
+| 2 | Bizantina | Constantinopla | Próximamente |
+| 3 | Alejandrina | Alejandría, Egipto | Próximamente |
+| 4 | Antioquena o siríaca occidental | Antioquía | Próximamente |
+| 5 | Armenia | Armenia | Próximamente |
+| 6 | Caldea o siríaca oriental | Mesopotamia | Próximamente |
+
+## La Misa del rito romano
+
 | Parte | Momentos |
 | --- | --- |
 | I · Ritos iniciales | 01–05 |

@@ -1,3 +1,4 @@
+import {RomanOrigin} from "./Traditions"
 import {useEffect,useRef,useState,ReactNode} from 'react'
 import {ArrowLeft,ArrowRight,BookOpen,Play,Pause,RotateCcw,SkipBack,SkipForward,Volume2,VolumeX} from 'lucide-react'
 import {illustrator} from './illustration'
@@ -65,6 +66,7 @@ export function Player({initial,remember,bookmark}:Props){
  },[playing,id,speed,voice,revision])
  function toggle(){if(done)jump(1);play(!playing)}
  return <main className="theater">
+ <RomanOrigin/>
  <div className="filmHead"><a href="#misa"><ArrowLeft size={16}/> Índice de la Misa</a><small>Escena {id} de 65</small></div>
  <section className="screen">
  <canvas ref={canvas} width="1280" height="478" aria-label={'Misa animada · '+title} onClick={toggle}/>
